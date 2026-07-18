@@ -43,7 +43,7 @@ self.addEventListener('fetch', (event) => {
         const resClone = res.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(req, resClone));
         return res;
-      }).catch(() => cached);
+      }).catch(() => new Response('Offline', { status: 503, statusText: 'Offline' }));
     })
   );
 });
